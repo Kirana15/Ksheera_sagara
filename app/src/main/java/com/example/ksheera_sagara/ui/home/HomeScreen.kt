@@ -1,10 +1,12 @@
 package com.example.ksheera_sagara.ui.home
 
+
+import android.R.attr.fontWeight
+import com.example.ksheera_sagara.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -43,6 +45,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -59,20 +62,18 @@ import com.example.ksheera_sagara.data.repository.MilkRepository
 import com.example.ksheera_sagara.data.repository.UserProfileRepository
 import com.example.ksheera_sagara.navigation.Routes
 import com.example.ksheera_sagara.theme.AppTheme
+import com.example.ksheera_sagara.ui.activity.RecentActivityCard
 import com.example.ksheera_sagara.viewmodel.AppViewModelFactory
 
 @Composable
-
 fun HomeScreen(
     navController: NavController
 ) {
-
     val context = LocalContext.current
 
     val database = remember {
         DatabaseProvider.getDatabase(context)
     }
-
     val milkRepository = remember {
         MilkRepository(database.milkDao())
     }
@@ -84,7 +85,10 @@ fun HomeScreen(
     val cowRepository = remember {
         CowRepository(database.cowDao())
     }
-    val userProfileRepository = remember { UserProfileRepository(database.userProfileDao()) }
+
+    val userProfileRepository = remember {
+        UserProfileRepository(database.userProfileDao())
+    }
 
     val factory = remember {
         AppViewModelFactory(
@@ -96,12 +100,10 @@ fun HomeScreen(
     }
 
     val viewModel: HomeViewModel = viewModel(factory = factory)
-
     val state by viewModel.uiState.collectAsState()
-
+    val profile by viewModel.profile.collectAsState()
 
     var showAddChoice by remember { mutableStateOf(false) }
-    val profile by viewModel.profile.collectAsState()
 
     Box(modifier = Modifier.fillMaxSize()) {
         Scaffold(
@@ -110,7 +112,7 @@ fun HomeScreen(
                 BottomNavBar(
                     onHome = { },
                     onAdd = { showAddChoice = true },
-                    onReports = { },
+                    onReports = { navController.navigate(Routes.REPORT) },
                     onTips = { },
                     onSettings = { navController.navigate(Routes.SETTINGS) }
                 )
@@ -132,7 +134,7 @@ fun HomeScreen(
                 ) {
                     Column {
                         Text(
-                            text = "OVERVIEW",
+                            text = stringResource(R.string.overview),
                             style = MaterialTheme.typography.labelLarge,
                             fontWeight = FontWeight.Bold,
                             color = Color(0xFF8AA0C1)
@@ -141,14 +143,15 @@ fun HomeScreen(
                         Spacer(modifier = Modifier.height(6.dp))
 
                         Text(
-                            text = "Hello ${profile?.userName ?: state.userName}",
+                            text = stringResource(
+                                R.string.hello_user,
+                                profile?.userName ?: state.userName
+                            ),
                             style = MaterialTheme.typography.headlineMedium,
                             fontWeight = FontWeight.Bold,
                             color = Color(0xFF1F2A3D)
                         )
                     }
-
-                    val profile by viewModel.profile.collectAsState()
 
                     ProfileAvatar(
                         profileImageUri = profile?.profileImageUri,
@@ -184,7 +187,7 @@ fun HomeScreen(
                             ) {
                                 Column {
                                     Text(
-                                        text = "${state.currentMonth} BALANCE",
+                                        text = stringResource(R.string.month_balance, state.currentMonth),
                                         style = MaterialTheme.typography.labelLarge,
                                         fontWeight = FontWeight.Bold,
                                         color = Color.White.copy(alpha = 0.68f)
@@ -194,7 +197,7 @@ fun HomeScreen(
 
                                     Text(
                                         text = state.balance,
-                                        style = MaterialTheme.typography.headlineLarge,
+                                        style = MaterialTheme.typography.titleLarge,
                                         fontWeight = FontWeight.Bold,
                                         color = Color.White
                                     )
@@ -222,18 +225,17 @@ fun HomeScreen(
                                 horizontalArrangement = Arrangement.spacedBy(12.dp)
                             ) {
                                 MiniMetricCard(
-                                    title = "INCOME",
+                                    title = stringResource(R.string.income),
                                     value = state.income,
                                     modifier = Modifier.weight(1f)
                                 )
 
                                 MiniMetricCard(
-                                    title = "EXPENSE",
+                                    title = stringResource(R.string.expense),
                                     value = state.expense,
                                     modifier = Modifier.weight(1f)
                                 )
                             }
-
 
                             Spacer(modifier = Modifier.height(18.dp))
 
@@ -247,15 +249,18 @@ fun HomeScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Text(
-                                    text = "Today's collection: ${state.todayCollection}",
-                                    style = MaterialTheme.typography.labelLarge,
+                                    text = stringResource(
+                                        R.string.today_collection,
+                                        state.todayCollection
+                                    ),
+                                      style = MaterialTheme.typography.labelLarge,
                                     fontWeight = FontWeight.Bold,
                                     color = Color.White.copy(alpha = 0.78f)
                                 )
 
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Text(
-                                        text = "PROFIT",
+                                        text = stringResource(R.string.profit),
                                         style = MaterialTheme.typography.labelLarge,
                                         fontWeight = FontWeight.Bold,
                                         color = Color.White
@@ -282,8 +287,9 @@ fun HomeScreen(
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     QuickActionCard(
-                        title = "Milk Income",
-                        subtitle = "ADD LTR/FAT",
+                        title = stringResource(R.string.milk_income)
+                        ,
+                        subtitle = stringResource(R.string.add_ltr_fat),
                         icon = Icons.Default.LocalDrink,
                         iconBg = Color(0xFFEAF2FF),
                         iconTint = Color(0xFF2F6BFF),
@@ -292,8 +298,8 @@ fun HomeScreen(
                     )
 
                     QuickActionCard(
-                        title = "Add Expense",
-                        subtitle = "FODDER, MEDS...",
+                        title = stringResource(R.string.expense),
+                        subtitle = stringResource(R.string.fodder_meds),
                         icon = Icons.Default.AccountBalanceWallet,
                         iconBg = Color(0xFFFFF2E0),
                         iconTint = Color(0xFFFF9800),
@@ -310,67 +316,53 @@ fun HomeScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "RECENT ACTIVITY",
+                        text = stringResource(R.string.recent_activity),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFF1F2A3D)
                     )
 
                     Text(
-                        text = "See All",
+                        text = stringResource(R.string.see_all),
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFF2E7D5A),
                         modifier = Modifier.clickable {
-                            // later: navigate to all activity screen
+                            navController.navigate(Routes.ACTIVITY_HISTORY)
                         }
                     )
                 }
 
                 Spacer(modifier = Modifier.height(12.dp))
 
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(24.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color.White),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(22.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
+                if (state.recentTransactions.isEmpty()) {
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(24.dp),
+                        colors = CardDefaults.cardColors(containerColor = Color.White)
                     ) {
-                        Box(
-                            modifier = Modifier
-                                .size(54.dp)
-                                .clip(RoundedCornerShape(18.dp))
-                                .background(Color(0xFFF4F7FA)),
-                            contentAlignment = Alignment.Center
+                        Column(
+                            modifier = Modifier.padding(22.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
                         ) {
-                            Icon(
-                                imageVector = Icons.Default.BarChart,
-                                contentDescription = null,
-                                tint = Color(0xFF8AA0C1)
+                            Text(
+                                text = stringResource(R.string.no_transactions_yet),
+                                fontWeight = FontWeight.Bold,
+                                color = Color(0xFF1F2A3D)
+                            )
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text(
+                                text = state.recentEmptySubtitle,
+                                color = Color(0xFF8AA0C1)
                             )
                         }
-
-                        Spacer(modifier = Modifier.height(12.dp))
-
-                        Text(
-                            text = state.recentEmptyTitle,
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = Color(0xFF1F2A3D)
-                        )
-
-                        Spacer(modifier = Modifier.height(4.dp))
-
-                        Text(
-                            text = state.recentEmptySubtitle,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = Color(0xFF8AA0C1)
-                        )
+                    }
+                } else {
+                    Column {
+                        state.recentTransactions.forEach { item ->
+                            RecentActivityCard(item = item)
+                            Spacer(modifier = Modifier.height(12.dp))
+                        }
                     }
                 }
             }

@@ -31,10 +31,12 @@ class ProfileViewModel(
             userProfileRepository.updateUserName(name)
         }
     }
-
     fun updateProfileImage(uri: String?) {
         viewModelScope.launch {
-            userProfileRepository.updateProfileImage(uri)
+            val current = profile.value ?: return@launch
+            userProfileRepository.upsertProfile(
+                current.copy(profileImageUri = uri)
+            )
         }
     }
 }

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="english">ಇಂಗ್ಲಿಷ್</string>
+    <string name="kannada">ಕನ್ನಡ</string>
+    <string name="hindi">ಹಿಂದಿ</string>
+    <string name="app_name">ಕ್ಷೀರ-ಸಾಗರ</string>
+
+    <string name="overview">ಸಾರಾಂಶ</string>
+
+    <string name="hello_user">ನಮಸ್ಕಾರ %1$s</string>
+
+    <string name="balance">ಬ್ಯಾಲೆನ್ಸ್</string>
+    <string name="month_balance">%1$s ಬ್ಯಾಲೆನ್ಸ್</string>
+    <string name="income">ಆದಾಯ</string>
+
+    <string name="expense">ಖರ್ಚು</string>
+    <string name="today_collection">ಇಂದಿನ ಸಂಗ್ರಹ: %1$s</string>
+    <string name="recent_activity">ಇತ್ತೀಚಿನ ಚಟುವಟಿಕೆ</string>
+    <string name="profit">ಲಾಭ</string>
+
+    <string name="see_all">ಎಲ್ಲವನ್ನೂ ನೋಡಿ</string>
+
+    <string name="reset_confirmation_msg">
+ಇದು ಎಲ್ಲಾ ಹಾಲಿನ ದಾಖಲೆಗಳು ಮತ್ತು ಖರ್ಚಿನ ದಾಖಲೆಗಳನ್ನು ಅಳಿಸುತ್ತದೆ.
+
+ನಿಮ್ಮ ಹಸುಗಳ ಪಟ್ಟಿ ಮತ್ತು ಪ್ರೊಫೈಲ್ ಅಳಿಸಲಾಗುವುದಿಲ್ಲ.
+
+ಈ ಕ್ರಿಯೆಯನ್ನು ಹಿಂತೆಗೆದುಕೊಳ್ಳಲು ಸಾಧ್ಯವಿಲ್ಲ.
+</string>
+
+
+    <string name="milk_income">ಹಾಲಿನ ಆದಾಯ</string>
+    <string name="add_ltr_fat">ಲೀಟರ್ / ಫ್ಯಾಟ್ ಸೇರಿಸಿ</string>
+    <string name="add_expense_title">ಖರ್ಚು ಸೇರಿಸಿ</string>
+    <string name="fodder_meds">ಮೇವು, ಔಷಧಿ...</string>
+
+    <string name="add_milk_income">ಹಾಲಿನ ಆದಾಯ ಸೇರಿಸಿ</string>
+    <string name="record_daily_supply">ದೈನಂದಿನ ಸರಬರಾಜು ದಾಖಲಿಸಿ</string>
+
+    <string name="fodder_meds_labor">ಮೇವು, ಔಷಧಿ, ಕೂಲಿ</string>
+    <string name="cancel">ರದ್ದುಮಾಡಿ</string>
+
+    <string name="home">ಮುಖಪುಟ</string>
+    <string name="add">ಸೇರಿಸಿ</string>
+    <string name="reports">ವರದಿಗಳು</string>
+    <string name="ai_tips">ಎಐ ಸಲಹೆಗಳು</string>
+    <string name="settings">ಸೆಟ್ಟಿಂಗ್ಗಳು</string>
+
+    <string name="add_milk_entry">ಹಾಲಿನ ದಾಖಲಾತಿ ಸೇರಿಸಿ</string>
+    <string name="select_cow">ಹಸುವನ್ನು ಆಯ್ಕೆಮಾಡಿ *</string>
+    <string name="collection_date">ಸಂಗ್ರಹ ದಿನಾಂಕ</string>
+    <string name="liters_supplied">ಕೊಡಲಾದ ಲೀಟರ್‌ಗಳು</string>
+    <string name="fat_percentage">ಫ್ಯಾಟ್ %</string>
+    <string name="total_amount_rupee">ಒಟ್ಟು ಮೊತ್ತ (₹)</string>
+    <string name="save_entry">ದಾಖಲೆಯನ್ನು ಉಳಿಸಿ</string>
+       <string name="ok">ಸರಿ</string>
+    <string name="add_cow">ಹಸು ಸೇರಿಸಿ</string>
+    <string name="enter_cow_name">ಹಸುವಿನ ಹೆಸರನ್ನು ನಮೂದಿಸಿ</string>
+    <string name="save">ಉಳಿಸಿ</string>
+    <string name="please_fill_all_fields">ದಯವಿಟ್ಟು ಎಲ್ಲ ಕ್ಷೇತ್ರಗಳನ್ನು ತುಂಬಿ</string>
+
+    <string name="add_category">ವರ್ಗ ಸೇರಿಸಿ</string>
+    <string name="enter_category_name">ವರ್ಗದ ಹೆಸರನ್ನು ನಮೂದಿಸಿ</string>
+    <string name="expense_date">ಖರ್ಚಿನ ದಿನಾಂಕ</string>
+    <string name="amount_rupee">ಮೊತ್ತ (₹)</string>
+    <string name="notes">ಟಿಪ್ಪಣಿಗಳು</string>
+    <string name="add_details_expense">ಖರ್ಚಿನ ಬಗ್ಗೆ ವಿವರಗಳನ್ನು ಸೇರಿಸಿ...</string>
+    <string name="save_expense">ಖರ್ಚನ್ನು ಉಳಿಸಿ</string>
+    <string name="category">ವರ್ಗ</string>
+
+    <string name="performance_reports">ಕಾರ್ಯಕ್ಷಮತಾ ವರದಿಗಳು</string>
+    <string name="total_income">ಒಟ್ಟು ಆದಾಯ</string>
+    <string name="total_exp">ಒಟ್ಟು ಖರ್ಚು</string>
+    <string name="income_by_cow">ಹಸು ಪ್ರಕಾರ ಆದಾಯ</string>
+    <string name="monthly_trends">ಮಾಸಿಕ ಪ್ರವೃತ್ತಿಗಳು</string>
+    <string name="expense_share">ಖರ್ಚಿನ ಹಂಚಿಕೆ</string>
+    <string name="export_pdf">ಪಿಡಿಎಫ್ ರಫ್ತು</string>
+    <string name="share">ಹಂಚಿಕೊಳ್ಳಿ</string>
+    <string name="no_data">ಡೇಟಾ ಇಲ್ಲ</string>
+
+    <string name="my_farm_profile">ನನ್ನ ಹಾಲುಗಾರಿಕೆ ಪ್ರೊಫೈಲ್</string>
+    <string name="my_cows">ನನ್ನ ಹಸುಗಳು</string>
+    <string name="total_milk">ಒಟ್ಟು ಹಾಲು</string>
+    <string name="earnings">ಆದಾಯ</string>
+    <string name="contact_info">ಸಂಪರ್ಕ ಮಾಹಿತಿ</string>
+    <string name="email_id">ಇಮೇಲ್ ಐಡಿ</string>
+    <string name="phone_number">ದೂರವಾಣಿ ಸಂಖ್ಯೆ</string>
+    <string name="my_cows_records">ನನ್ನ ಹಸುಗಳು ಮತ್ತು ದಾಖಲೆಗಳು</string>
+    <string name="records">ದಾಖಲೆಗಳು</string>
+    <string name="clear_activity_records">ಚಟುವಟಿಕೆ ದಾಖಲೆಗಳನ್ನು ತೆರವುಗೊಳಿಸಿ</string>
+    <string name="confirm_data_reset">ಡೇಟಾ ಮರುಹೊಂದಿಕೆಯನ್ನು ದೃಢೀಕರಿಸಿ</string>
+    <string name="yes_clear_all">ಹೌದು ತೆರವುಗೊಳಿಸಿ</string>
+    <string name="no_records_available">ಯಾವುದೇ ದಾಖಲೆಗಳು ಲಭ್ಯವಿಲ್ಲ</string>
+    <string name="edit">ಸಂಪಾದಿಸಿ</string>
+    <string name="enter_name">ನಿಮ್ಮ ಹೆಸರನ್ನು ನಮೂದಿಸಿ</string>
+
+
+    <string name="preferences">ಆದ್ಯತೆಗಳು</string>
+    <string name="dark_mode">ಡಾರ್ಕ್ ಮೋಡ್</string>
+    <string name="language">ಭಾಷೆ</string>
+
+    <string name="activity_history">ಚಟುವಟಿಕೆ ಇತಿಹಾಸ</string>
+
+
+    <string name="no_transactions_yet">ಇನ್ನೂ ಯಾವುದೇ ವ್ಯವಹಾರಗಳಿಲ್ಲ</string>
+
+</resources>

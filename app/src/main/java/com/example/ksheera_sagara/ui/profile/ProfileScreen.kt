@@ -1,6 +1,5 @@
 package com.example.ksheera_sagara.ui.profile
 
-import android.graphics.BitmapFactory
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -8,73 +7,40 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.CalendarToday
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Email
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Phone
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
+import coil.compose.rememberAsyncImagePainter
+import com.example.ksheera_sagara.R
 import com.example.ksheera_sagara.data.local.database.DatabaseProvider
 import com.example.ksheera_sagara.data.repository.CowRepository
 import com.example.ksheera_sagara.data.repository.ExpenseRepository
 import com.example.ksheera_sagara.data.repository.MilkRepository
 import com.example.ksheera_sagara.data.repository.UserProfileRepository
 import com.example.ksheera_sagara.theme.AppTheme
+import com.example.ksheera_sagara.utils.saveImageToInternalStorage
 import com.example.ksheera_sagara.viewmodel.AppViewModelFactory
-import java.io.InputStream
 
 @Composable
 fun ProfileScreen(
@@ -86,7 +52,7 @@ fun ProfileScreen(
     val milkRepository = remember { MilkRepository(database.milkDao()) }
     val expenseRepository = remember { ExpenseRepository(database.expenseDao()) }
     val cowRepository = remember { CowRepository(database.cowDao()) }
-    val UserProfileRepository = remember {
+    val userProfileRepository = remember {
         UserProfileRepository(database.userProfileDao())
     }
 
@@ -96,7 +62,7 @@ fun ProfileScreen(
             milkRepository = milkRepository,
             expenseRepository = expenseRepository,
             cowRepository = cowRepository,
-            userProfileRepository = UserProfileRepository
+            userProfileRepository = userProfileRepository
         )
     }
 
@@ -107,23 +73,27 @@ fun ProfileScreen(
 
     var showEditNameDialog by remember { mutableStateOf(false) }
     var newName by remember { mutableStateOf("") }
+    var showClearDialog by remember { mutableStateOf(false) }
 
     val imagePicker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent()
-    ) { uri ->
-        uri?.let { viewModel.updateProfileImage(it.toString()) }
+    ) { uri: Uri? ->
+        uri?.let {
+            val savedUri = saveImageToInternalStorage(context, it)
+            viewModel.updateProfileImage(savedUri)
+        }
     }
 
     if (showEditNameDialog) {
         AlertDialog(
             onDismissRequest = { showEditNameDialog = false },
-            title = { Text("Edit Name") },
+            title = { Text(stringResource(R.string.edit_profile)) },
             text = {
                 OutlinedTextField(
                     value = newName,
                     onValueChange = { newName = it },
                     singleLine = true,
-                    placeholder = { Text("Enter your name") }
+                    placeholder = { Text(stringResource(R.string.user_name)) }
                 )
             },
             confirmButton = {
@@ -133,12 +103,12 @@ fun ProfileScreen(
                         showEditNameDialog = false
                     }
                 ) {
-                    Text("Save")
+                    Text(stringResource(R.string.save))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showEditNameDialog = false }) {
-                    Text("Cancel")
+                    Text(stringResource(R.string.cancel))
                 }
             }
         )
@@ -161,7 +131,7 @@ fun ProfileScreen(
             }
 
             Text(
-                text = "My Farm Profile",
+                text = stringResource(R.string.profile),
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
                 color = Color(0xFF1F2A3D)
@@ -193,24 +163,14 @@ fun ProfileScreen(
                         tint = Color(0xFF2E7D5A)
                     )
                 } else {
-                    val bitmap = remember(avatarUri) {
-                        loadBitmapFromUri(context, avatarUri)
-                    }
-
-                    if (bitmap != null) {
-                        Image(
-                            bitmap = bitmap,
-                            contentDescription = null,
-                            modifier = Modifier.size(116.dp)
-                        )
-                    } else {
-                        Icon(
-                            imageVector = Icons.Default.Person,
-                            contentDescription = null,
-                            modifier = Modifier.size(66.dp),
-                            tint = Color(0xFF2E7D5A)
-                        )
-                    }
+                    Image(
+                        painter = rememberAsyncImagePainter(avatarUri),
+                        contentDescription = null,
+                        modifier = Modifier
+                            .size(116.dp)
+                            .clip(CircleShape),
+                        contentScale = ContentScale.Crop
+                    )
                 }
             }
 
@@ -277,18 +237,18 @@ fun ProfileScreen(
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             ProfileStatCard(
-                title = "MY COWS",
+                title = stringResource(R.string.my_cows),
                 value = state.myCows.toString(),
                 modifier = Modifier.weight(1f)
             )
             ProfileStatCard(
-                title = "TOTAL MILK",
+                title = stringResource(R.string.total_milk),
                 value = state.totalMilk,
                 subtitle = state.totalMilkUnit,
                 modifier = Modifier.weight(1f)
             )
             ProfileStatCard(
-                title = "EARNINGS",
+                title = stringResource(R.string.earnings),
                 value = state.earnings,
                 subtitle = "Total",
                 modifier = Modifier.weight(1f)
@@ -297,7 +257,7 @@ fun ProfileScreen(
 
         Spacer(modifier = Modifier.height(26.dp))
 
-        SectionTitle("CONTACT INFO")
+        SectionTitle(stringResource(R.string.contact_info))
 
         Spacer(modifier = Modifier.height(12.dp))
 
@@ -310,7 +270,7 @@ fun ProfileScreen(
                 icon = Icons.Default.Email,
                 iconBg = Color(0xFFEAF2FF),
                 iconTint = Color(0xFF2F6BFF),
-                label = "EMAIL ID",
+                label = stringResource(R.string.email_id),
                 value = profile?.email ?: state.email,
                 onEdit = { }
             )
@@ -321,7 +281,7 @@ fun ProfileScreen(
                 icon = Icons.Default.Phone,
                 iconBg = Color(0xFFEAF9EF),
                 iconTint = Color(0xFF2EAD4F),
-                label = "PHONE NUMBER",
+                label = stringResource(R.string.phone_number),
                 value = profile?.phone ?: state.phone,
                 onEdit = { }
             )
@@ -329,17 +289,19 @@ fun ProfileScreen(
 
         Spacer(modifier = Modifier.height(26.dp))
 
-        SectionTitle("MY COWS & RECORDS")
+        SectionTitle(stringResource(R.string.my_cows_records))
 
         Spacer(modifier = Modifier.height(12.dp))
 
         state.cows.forEachIndexed { index, cow ->
-            CowRecordCard(
-                name = cow.name,
+            CowRecordCard(  name = cow.name,
                 breed = cow.breed,
                 expanded = cow.isExpanded,
                 records = cow.records,
                 onToggle = { viewModel.toggleCow(index) },
+                onSeeAll = {
+                    navController.navigate("cow_history/${cow.name}")
+                },
                 onDelete = { viewModel.deleteCow(cow.name) }
             )
 
@@ -349,7 +311,7 @@ fun ProfileScreen(
         Spacer(modifier = Modifier.height(12.dp))
 
         OutlinedButton(
-            onClick = { viewModel.clearActivityRecords() },
+            onClick = { showClearDialog = true },
             modifier = Modifier
                 .fillMaxWidth()
                 .height(60.dp),
@@ -366,7 +328,7 @@ fun ProfileScreen(
             )
             Spacer(modifier = Modifier.width(10.dp))
             Text(
-                text = "CLEAR ACTIVITY RECORDS",
+                text = stringResource(R.string.clear_activity_records),
                 color = Color(0xFFFF3B30),
                 fontWeight = FontWeight.Bold
             )
@@ -374,19 +336,17 @@ fun ProfileScreen(
 
         Spacer(modifier = Modifier.height(20.dp))
     }
-}
 
-private fun loadBitmapFromUri(
-    context: android.content.Context,
-    uriString: String
-): ImageBitmap? {
-    return try {
-        val uri = Uri.parse(uriString)
-        context.contentResolver.openInputStream(uri)?.use { inputStream: InputStream ->
-            BitmapFactory.decodeStream(inputStream)?.asImageBitmap()
-        }
-    } catch (_: Exception) {
-        null
+    if (showClearDialog) {
+        ClearDataDialog(
+            onConfirm = {
+                showClearDialog = false
+                viewModel.clearActivityRecords()
+            },
+            onCancel = {
+                showClearDialog = false
+            }
+        )
     }
 }
 
@@ -398,6 +358,113 @@ private fun SectionTitle(text: String) {
         fontWeight = FontWeight.Bold,
         color = Color(0xFF8AA0C1)
     )
+}
+
+@Composable
+private fun ClearDataDialog(
+    onConfirm: () -> Unit,
+    onCancel: () -> Unit
+) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xCC000000)),
+        contentAlignment = Alignment.Center
+    ) {
+        Card(
+            modifier = Modifier
+                .padding(24.dp)
+                .fillMaxWidth(),
+            shape = RoundedCornerShape(28.dp),
+            colors = CardDefaults.cardColors(containerColor = Color(0xFFFF3B30))
+        ) {
+            Column(
+                modifier = Modifier.padding(24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(56.dp)
+                        .clip(RoundedCornerShape(18.dp))
+                        .background(Color.White.copy(alpha = 0.15f)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Delete,
+                        contentDescription = null,
+                        tint = Color.White
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(18.dp))
+
+                Text(
+                    text = stringResource(R.string.confirm_data_reset),
+                    color = Color.White,
+                    fontWeight = FontWeight.Bold,
+                    style = MaterialTheme.typography.titleLarge
+                )
+
+                Spacer(modifier = Modifier.height(12.dp))
+
+                Text(
+                    text = stringResource(R.string.reset_confirmation_msg),
+                    color = Color.White,
+                    style = MaterialTheme.typography.bodyMedium,
+                    textAlign = TextAlign.Center
+                )
+
+                Spacer(modifier = Modifier.height(22.dp))
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Card(
+                        modifier = Modifier
+                            .weight(1f)
+                            .clickable { onConfirm() },
+                        shape = RoundedCornerShape(18.dp),
+                        colors = CardDefaults.cardColors(containerColor = Color.White)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 16.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = stringResource(R.string.yes_clear_all),
+                                color = Color(0xFFFF3B30),
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                    }
+
+                    Card(
+                        modifier = Modifier
+                            .weight(1f)
+                            .clickable { onCancel() },
+                        shape = RoundedCornerShape(18.dp),
+                        colors = CardDefaults.cardColors(containerColor = Color(0xFFD92D2D))
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 16.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = stringResource(R.string.cancel),
+                                color = Color.White,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 @Composable
@@ -512,6 +579,7 @@ private fun CowRecordCard(
     expanded: Boolean,
     records: List<CowRecordUi>,
     onToggle: () -> Unit,
+    onSeeAll: () -> Unit,
     onDelete: () -> Unit
 ) {
     Card(
@@ -577,16 +645,29 @@ private fun CowRecordCard(
             if (expanded) {
                 Spacer(modifier = Modifier.height(16.dp))
 
-                if (records.isEmpty()) {
+                val visibleRecords = records.take(2)
+
+                if (visibleRecords.isEmpty()) {
                     Text(
-                        text = "No records available",
+                        text = stringResource(R.string.no_records_available),
                         color = Color(0xFF8AA0C1),
                         fontWeight = FontWeight.SemiBold
                     )
                 } else {
-                    records.forEach { record ->
+                    visibleRecords.forEach { record ->
                         RecordRow(record = record)
                         Spacer(modifier = Modifier.height(10.dp))
+                    }
+
+                    if (records.size > 2) {
+                        Spacer(modifier = Modifier.height(6.dp))
+
+                        Text(
+                            text = stringResource(R.string.see_all),
+                            color = Color(0xFF2E7D5A),
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.clickable { onSeeAll() }
+                        )
                     }
                 }
             }

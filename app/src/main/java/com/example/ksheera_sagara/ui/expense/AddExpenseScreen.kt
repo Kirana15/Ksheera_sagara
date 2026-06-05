@@ -1,5 +1,6 @@
 package com.example.ksheera_sagara.ui.expense
 
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -21,10 +22,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
+import com.example.ksheera_sagara.R
 import com.example.ksheera_sagara.components.BottomNavBar
 import com.example.ksheera_sagara.components.ExpenseCategoryChip
 import com.example.ksheera_sagara.data.local.database.DatabaseProvider
@@ -33,6 +36,7 @@ import com.example.ksheera_sagara.data.repository.CowRepository
 import com.example.ksheera_sagara.data.repository.ExpenseRepository
 import com.example.ksheera_sagara.data.repository.MilkRepository
 import com.example.ksheera_sagara.data.repository.UserProfileRepository
+import com.example.ksheera_sagara.navigation.Routes
 import com.example.ksheera_sagara.viewmodel.AppViewModelFactory
 import com.example.ksheera_sagara.viewmodel.ExpenseViewModel
 import java.util.Calendar
@@ -83,10 +87,10 @@ fun AddExpenseScreen(
                         viewModel.onDateSelected("%02d-%02d-%04d".format(day, month, year))
                     }
                     showDatePicker = false
-                }) { Text("OK") }
+                }) { Text(stringResource(R.string.ok)) }
             },
             dismissButton = {
-                TextButton(onClick = { showDatePicker = false }) { Text("Cancel") }
+                TextButton(onClick = { showDatePicker = false }) { Text(stringResource(R.string.cancel)) }
             }
         ) { DatePicker(state = datePickerState) }
     }
@@ -97,12 +101,12 @@ fun AddExpenseScreen(
                 showAddCategoryDialog = false
                 newCategoryName = ""
             },
-            title = { Text("Add Category") },
+            title = { Text(stringResource(R.string.add_category)) },
             text = {
                 OutlinedTextField(
                     value = newCategoryName,
                     onValueChange = { newCategoryName = it },
-                    placeholder = { Text("Enter category name") },
+                    placeholder = { Text(stringResource(R.string.enter_category_name)) },
                     singleLine = true,
                     shape = RoundedCornerShape(18.dp)
                 )
@@ -117,7 +121,7 @@ fun AddExpenseScreen(
                         newCategoryName = ""
                         showAddCategoryDialog = false
                     }
-                ) { Text("Save") }
+                ) { Text(stringResource(R.string.save)) }
             },
             dismissButton = {
                 TextButton(
@@ -125,7 +129,7 @@ fun AddExpenseScreen(
                         newCategoryName = ""
                         showAddCategoryDialog = false
                     }
-                ) { Text("Cancel") }
+                ) { Text(stringResource(R.string.cancel)) }
             }
         )
     }
@@ -136,9 +140,9 @@ fun AddExpenseScreen(
             BottomNavBar(
                 onHome = { navController.popBackStack() },
                 onAdd = { },
-                onReports = { },
+                onReports = { navController.navigate(Routes.REPORT)},
                 onTips = { },
-                onSettings = { }
+                onSettings = { navController.navigate(Routes.SETTINGS) }
             )
         }
     ) { padding ->
@@ -159,7 +163,7 @@ fun AddExpenseScreen(
                     )
                 }
                 Text(
-                    text = "Add Expense",
+                    text = stringResource(R.string.add_expense_title),
                     style = MaterialTheme.typography.headlineMedium,
                     fontWeight = FontWeight.Bold,
                     color = Color(0xFF1F2937)
@@ -168,7 +172,7 @@ fun AddExpenseScreen(
 
             Spacer(modifier = Modifier.height(30.dp))
 
-            Text(text = "CATEGORY", color = Color(0xFF8AA0C1), fontWeight = FontWeight.Bold)
+            Text(text = stringResource(R.string.category), color = Color(0xFF8AA0C1), fontWeight = FontWeight.Bold)
 
             Spacer(modifier = Modifier.height(8.dp))
 
@@ -190,13 +194,13 @@ fun AddExpenseScreen(
                         .clickable { showAddCategoryDialog = true },
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(imageVector = Icons.Default.Add, contentDescription = "Add category", tint = Color(0xFF2E7D5A))
+                    Icon(imageVector = Icons.Default.Add, contentDescription = stringResource(R.string.add_category), tint = Color(0xFF2E7D5A))
                 }
             }
 
             Spacer(modifier = Modifier.height(26.dp))
 
-            Text(text = "EXPENSE DATE", color = Color(0xFF8AA0C1), fontWeight = FontWeight.Bold)
+            Text(text = stringResource(R.string.expense_date), color = Color(0xFF8AA0C1), fontWeight = FontWeight.Bold)
 
             Spacer(modifier = Modifier.height(8.dp))
 
@@ -224,7 +228,7 @@ fun AddExpenseScreen(
 
             Spacer(modifier = Modifier.height(22.dp))
 
-            Text(text = "AMOUNT (₹)", color = Color(0xFF8AA0C1), fontWeight = FontWeight.Bold)
+            Text(text = stringResource(R.string.amount_rupee), color = Color(0xFF8AA0C1), fontWeight = FontWeight.Bold)
 
             Spacer(modifier = Modifier.height(8.dp))
 
@@ -237,6 +241,8 @@ fun AddExpenseScreen(
                 singleLine = true,
                 shape = RoundedCornerShape(18.dp),
                 colors = OutlinedTextFieldDefaults.colors(
+                    focusedTextColor = Color.Black,
+                    unfocusedTextColor = Color.Black,
                     focusedContainerColor = Color.White,
                     unfocusedContainerColor = Color.White,
                     focusedBorderColor = Color(0xFFE3EAF3),
@@ -246,7 +252,7 @@ fun AddExpenseScreen(
 
             Spacer(modifier = Modifier.height(22.dp))
 
-            Text(text = "NOTES", color = Color(0xFF8AA0C1), fontWeight = FontWeight.Bold)
+            Text(text = stringResource(R.string.notes), color = Color(0xFF8AA0C1), fontWeight = FontWeight.Bold)
 
             Spacer(modifier = Modifier.height(8.dp))
 
@@ -255,9 +261,11 @@ fun AddExpenseScreen(
                 onValueChange = { viewModel.onNotesChange(it) },
                 modifier = Modifier.fillMaxWidth().height(140.dp),
                 leadingIcon = { Icon(imageVector = Icons.AutoMirrored.Filled.Notes, contentDescription = null) },
-                placeholder = { Text("Add details about expense...") },
+                placeholder = { Text(stringResource(R.string.add_details_expense)) },
                 shape = RoundedCornerShape(18.dp),
                 colors = OutlinedTextFieldDefaults.colors(
+                    focusedTextColor = Color.Black,
+                    unfocusedTextColor = Color.Black,
                     focusedContainerColor = Color.White,
                     unfocusedContainerColor = Color.White,
                     focusedBorderColor = Color(0xFFE3EAF3),
@@ -266,9 +274,27 @@ fun AddExpenseScreen(
             )
 
             Spacer(modifier = Modifier.height(28.dp))
+            val canSaveExpense =
+                state.selectedCategory.isNotBlank() &&
+                        state.selectedDate.isNotBlank() &&
+                        state.amount.isNotBlank()
 
+            val fillAllFieldsMsg = stringResource(R.string.please_fill_all_fields)
             Button(
                 onClick = {
+                    if (
+                        state.selectedCategory.isBlank() ||
+                        state.selectedDate.isBlank() ||
+                        state.amount.isBlank()
+                    ) {
+                        Toast.makeText(
+                            context,
+                            fillAllFieldsMsg,
+                            Toast.LENGTH_SHORT
+                        ).show()
+
+                        return@Button
+                    }
                     val expenseEntry = ExpenseEntry(
                         category = state.selectedCategory,
                         date = state.selectedDate.dateToLongOrCurrent(),
@@ -278,13 +304,21 @@ fun AddExpenseScreen(
                     expenseViewModel.insertExpenseEntry(expenseEntry)
                     navController.popBackStack()
                 },
-                modifier = Modifier.fillMaxWidth().height(58.dp),
+                enabled = canSaveExpense,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(58.dp),
                 shape = RoundedCornerShape(18.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFF8C76A))
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = if (canSaveExpense) Color(0xFF2E7D5A) else Color(0xFFDDE5DD),
+                    disabledContainerColor = Color(0xFFDDE5DD),
+                    contentColor = if (canSaveExpense) Color.White else Color(0xFF8AA0C1),
+                    disabledContentColor = Color(0xFF8AA0C1)
+                )
             ) {
                 Icon(imageVector = Icons.Default.Add, contentDescription = null, tint = Color.White)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(text = "Save Expense", fontWeight = FontWeight.Bold, color = Color.White)
+                Text(text = stringResource(R.string.save_expense), fontWeight = FontWeight.Bold, color = Color.White)
             }
 
             Spacer(modifier = Modifier.height(12.dp))
@@ -295,7 +329,7 @@ fun AddExpenseScreen(
                 shape = RoundedCornerShape(18.dp),
                 colors = ButtonDefaults.outlinedButtonColors(containerColor = Color.White)
             ) {
-                Text(text = "Cancel", fontWeight = FontWeight.SemiBold, color = Color(0xFF8AA0C1))
+                Text(text = stringResource(R.string.cancel), fontWeight = FontWeight.SemiBold, color = Color(0xFF8AA0C1))
             }
         }
     }

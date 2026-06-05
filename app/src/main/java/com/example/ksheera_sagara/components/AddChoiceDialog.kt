@@ -15,9 +15,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-
+import com.example.ksheera_sagara.R
 @Composable
 fun AddChoiceDialog(
     onDismiss: () -> Unit,
@@ -37,8 +38,8 @@ fun AddChoiceDialog(
                 .clickable(enabled = false) {}
         ) {
             AddChoiceCard(
-                title = "Add Milk Income",
-                subtitle = "RECORD DAILY SUPPLY",
+                title = stringResource(R.string.add_milk_income),
+                        subtitle = stringResource(R.string.record_daily_supply),
                 icon = Icons.Default.LocalDrink,
                 iconBg = Color(0xFFEAF2FF),
                 iconTint = Color(0xFF2F6BFF),
@@ -48,8 +49,8 @@ fun AddChoiceDialog(
             Spacer(modifier = Modifier.height(14.dp))
 
             AddChoiceCard(
-                title = "Add Expense",
-                subtitle = "FODDER, MEDS, LABOR",
+                title = stringResource(R.string.add_expense_title),
+                        subtitle = stringResource(R.string.fodder_meds_labor),
                 icon = Icons.Default.AccountBalanceWallet,
                 iconBg = Color(0xFFFFF1D9),
                 iconTint = Color(0xFFFFA000),

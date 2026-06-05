@@ -14,14 +14,24 @@ data class CowProfileUi(
 )
 
 data class ProfileUiState(
-    val userName: String = "Kirana",
+
+    val userName: String = "user",
+
     val profileTitle: String = "PREMIUM DAIRY FARMER",
+
     val myCows: Int = 0,
+
     val totalMilk: String = "0.0",
+
     val totalMilkUnit: String = "Liters",
+
     val earnings: String = "₹0",
-    val email: String = "kiranaish15@gmail.com",
-    val phone: String = "+91 9900887766",
+
+    val email: String = "",
+
+    val phone: String = "",
+
     val profileImageUri: String? = null,
+
     val cows: List<CowProfileUi> = emptyList()
 )

@@ -1,14 +1,19 @@
 package com.example.ksheera_sagara.components
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.AddCircle
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.BarChart
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.AddCircle
-import androidx.compose.material3.*
+import androidx.compose.material3.Icon
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import com.example.ksheera_sagara.R
 
 @Composable
 fun BottomNavBar(
@@ -32,7 +37,7 @@ fun BottomNavBar(
                     contentDescription = "Home"
                 )
             },
-            label = { Text("HOME") }
+            label = { Text(text=stringResource(R.string.home))}
         )
 
         NavigationBarItem(
@@ -44,10 +49,10 @@ fun BottomNavBar(
                     contentDescription = "Add"
                 )
             },
-            label = { Text("ADD") }
+            label = { Text(text=stringResource(R.string.add))}
         )
 
-     /*   NavigationBarItem(
+       NavigationBarItem(
             selected = false,
             onClick = onReports,
             icon = {
@@ -56,12 +61,12 @@ fun BottomNavBar(
                     contentDescription = "Reports"
                 )
             },
-            label = { Text("REPORTS") }
+            label = { Text(text=stringResource(R.string.reports))}
         )
 
-      */
 
-     /*   NavigationBarItem(
+
+       NavigationBarItem(
             selected = false,
             onClick = onTips,
             icon = {
@@ -70,10 +75,10 @@ fun BottomNavBar(
                     contentDescription = "AI Tips"
                 )
             },
-            label = { Text("AI TIPS") }
+            label = { Text(text=stringResource(R.string.ai_tips))}
         )
 
-      */
+
 
         NavigationBarItem(
             selected = false,
@@ -84,16 +89,9 @@ fun BottomNavBar(
                     contentDescription = "Settings"
                 )
             },
-            label = { Text("SETTINGS") }
+            label = { Text(text=stringResource(R.string.settings))}
         )
     }
 }
 
 
-enum class BottomNavItem {
-    HOME,
-    ADD,
-    //REPORTS,
-    //TIPS,
-    SETTINGS
-}

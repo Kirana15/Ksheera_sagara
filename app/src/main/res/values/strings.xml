@@ -1,3 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Ksheera_Sagara</string>
+    <string name="app_name">Ksheera-Sagara</string>
+    <string name="english">English</string>
+    <string name="kannada">ಕನ್ನಡ</string>
+    <string name="hindi">हिन्दी</string>
+    <string name="overview">OVERVIEW</string>
+    <string name="hello_user">Hello %1$s</string>
+    <string name="balance">BALANCE</string>
+    <string name="month_balance">%1$s BALANCE</string>
+    <string name="income">INCOME</string>
+
+    <string name="expense">EXPENSE</string>
+    <string name="today_collection">Today\'s collection: %1$s</string>
+    <string name="profit">PROFIT</string>
+    <string name="milk_income">Milk Income</string>
+    <string name="add_ltr_fat">ADD LTR/FAT</string>
+
+    <string name="fodder_meds">FODDER, MEDS...</string>
+    <string name="record_daily_supply">RECORD DAILY SUPPLY</string>
+    <string name="add_milk_income">Add Milk Income</string>
+    <string name="recent_activity">RECENT ACTIVITY</string>
+    <string name="see_all">See All</string>
+    <string name="settings">Settings</string>
+    <string name="home">Home</string>
+    <string name="add">Add</string>
+    <string name="reports">Reports</string>
+    <string name="ai_tips">AI Tips</string>
+    <string name="preferences">PREFERENCES</string>
+    <string name="dark_mode">Dark Mode</string>
+    <string name="language">Language</string>
+    <string name="add_expense_title">Add Expense</string>
+    <string name="fodder_meds_labor">FODDER, MEDS, LABOR</string>
+    <string name="no_transactions_yet">No transactions yet</string>
+    <string name="add_milk_entry">Add Milk Entry</string>
+    <string name="select_cow">SELECT COW *</string>
+    <string name="collection_date">COLLECTION DATE</string>
+    <string name="liters_supplied">LITERS SUPPLIED</string>
+    <string name="fat_percentage">FAT %</string>
+    <string name="total_amount_rupee">TOTAL AMOUNT (₹)</string>
+    <string name="save_entry">Save Entry</string>
+    <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
+    <string name="add_cow">Add Cow</string>
+    <string name="enter_cow_name">Enter cow name</string>
+    <string name="save">Save</string>
+    <string name="please_fill_all_fields">Please fill all fields</string>
+    <string name="add_category">Add Category</string>
+    <string name="enter_category_name">Enter category name</string>
+    <string name="expense_date">EXPENSE DATE</string>
+    <string name="amount_rupee">AMOUNT (₹)</string>
+    <string name="notes">NOTES</string>
+    <string name="add_details_expense">Add details about expense...</string>
+    <string name="save_expense">Save Expense</string>
+    <string name="category">CATEGORY</string>
+
+
+    <string name="profile">Profile</string>
+    <string name="user_name">User Name</string>
+    <string name="member_since">Member Since</string>
+    <string name="edit_profile">Edit Profile</string>
+    <string name="logout">Logout</string>
+
+    <string name="performance_reports">Performance Reports</string>
+    <string name="total_income">TOTAL INCOME</string>
+    <string name="total_exp">TOTAL EXP.</string>
+    <string name="income_by_cow">INCOME BY COW</string>
+    <string name="monthly_trends">MONTHLY TRENDS</string>
+    <string name="expense_share">EXPENSE SHARE</string>
+    <string name="export_pdf">Export PDF</string>
+    <string name="share">Share</string>
+    <string name="no_data">No Data</string>
+
+
+
+
+    <string name="my_farm_profile">My Farm Profile</string>
+    <string name="my_cows">MY COWS</string>
+    <string name="total_milk">TOTAL MILK</string>
+    <string name="earnings">EARNINGS</string>
+    <string name="total">Total</string>
+    <string name="contact_info">CONTACT INFO</string>
+    <string name="email_id">EMAIL ID</string>
+    <string name="phone_number">PHONE NUMBER</string>
+    <string name="my_cows_records">MY COWS &amp; RECORDS</string>
+    <string name="records">RECORDS</string>
+    <string name="clear_activity_records">CLEAR ACTIVITY RECORDS</string>
+    <string name="confirm_data_reset">CONFIRM DATA RESET</string>
+    <string name="reset_confirmation_msg">This will delete all milk entries and expense records. Your cow list and profile won\'t be deleted.\n\nThis action cannot be undone.</string>
+    <string name="yes_clear_all">Yes, Clear All</string>
+    <string name="no_records_available">No records available</string>
+    <string name="edit">EDIT</string>
+    <string name="enter_name">Enter your name</string>
+    <string name="activity_history">Activity History</string>
+
+    <!-- Login & Register -->
+    <string name="premium_dairy_tracker">PREMIUM DAIRY TRACKER</string>
+    <string name="welcome_back">Welcome Back</string>
+    <string name="login_subtitle">Log in to manage your dairy farm</string>
+    <string name="email_address">Email Address</string>
+    <string name="password">Password</string>
+    <string name="forgot_password">Forgot Password?</string>
+    <string name="login">Log In</string>
+    <string name="or_continue_with"> OR CONTINUE WITH </string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="new_to_app">New to Ksheera-Sagara? </string>
+    <string name="sign_up">SIGN UP</string>
+
+    <string name="create_account">Create Account</string>
+    <string name="join_community">JOIN OUR COMMUNITY</string>
+    <string name="enter_full_name">Enter full name</string>
+    <string name="email_placeholder">example@farm.com</string>
+    <string name="phone_placeholder">+91 XXX XXXXXXX</string>
+    <string name="name_of_your_cows">NAME OF YOUR COWS</string>
+    <string name="cow_name_placeholder">Cow %1$d Name</string>
+    <string name="password_placeholder">Min. 8 characters</string>
+    <string name="get_otp">Get OTP to Register</string>
+    <string name="enter_otp">Enter OTP</string>
+    <string name="verify_otp">Verify OTP &amp; Register</string>
+
+    <string name="dairy_profit_tracker">Dairy Profit Tracker</string>
 </resources>

@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
@@ -38,64 +39,83 @@ class ProfileViewModel(
     private val _uiState = MutableStateFlow(ProfileUiState())
 
     val uiState: StateFlow<ProfileUiState> = _uiState.asStateFlow()
-
     init {
+        createDefaultProfileIfNeeded()
+        observeProfile()
+    }
+
+    private fun createDefaultProfileIfNeeded() {
         viewModelScope.launch {
-            userProfileRepository.ensureDefaultProfile()
+            if (userProfileRepository.observeProfile().firstOrNull() == null) {
+                userProfileRepository.upsertProfile(
+                    UserProfileEntity(
+                        id = 1,
+                        userName = "User",
+                        email = "",
+                        phone = "",
+                        profileImageUri = null
+                    )
+                )
+            }
         }
     }
 
-    private fun observeProfileData() {
+    private fun observeProfile() {
         viewModelScope.launch {
             combine(
                 cowRepository.getAllCows(),
-                milkRepository.getAllMilkEntries()
-            ) { cows, milkEntries ->
-
-                val totalMilk = milkEntries.sumOf { it.litreSupplied }
-                val totalEarnings = milkEntries.sumOf { it.totalAmountReceived }
-
-                val cowCards = cows.map { cow ->
-                    val cowEntries = milkEntries.filter { it.cowName == cow.cowName }
-
+                milkRepository.getAllMilkEntries(),
+                userProfileRepository.observeProfile()
+            ) { cows, milkEntries, profile ->
+                val cowProfiles = cows.map { cow ->
+                    val cowMilk = milkEntries.filter { it.cowName == cow.cowName }
                     CowProfileUi(
                         name = cow.cowName,
-                        breed = "PURE CROSSBREED",
-                        records = cowEntries.map { entry ->
+                        records = cowMilk.map {
                             CowRecordUi(
-                                date = entry.date.toDisplayDate(),
-                                liters = "${entry.litreSupplied}L",
-                                amount = "₹${"%.2f".format(entry.totalAmountReceived)}"
+                                date = formatDate(it.date),
+                                liters = "${it.litreSupplied}L",
+                                amount = "₹${it.totalAmountReceived.toInt()}"
                             )
-                        },
-                        isExpanded = false
+                        }
                     )
                 }
 
                 ProfileUiState(
-                    userName = "Kiran Aish",
-                    profileTitle = "PREMIUM DAIRY FARMER",
+                    userName = profile?.userName ?: "User",
+                    email = profile?.email ?: "",
+                    phone = profile?.phone ?: "",
+                    profileImageUri = profile?.profileImageUri,
                     myCows = cows.size,
-                    totalMilk = "%.1f".format(totalMilk),
-                    totalMilkUnit = "Liters",
-                    earnings = "₹%.2f".format(totalEarnings),
-                    email = "kiranaish15@gmail.com",
-                    phone = "+91 9900887766",
-                    cows = cowCards
+                    totalMilk = "%.1f".format(milkEntries.sumOf { it.litreSupplied }),
+                    earnings = "₹${milkEntries.sumOf { it.totalAmountReceived }.toInt()}",
+                    cows = cowProfiles
                 )
-            }.collect { updatedState ->
-                _uiState.value = updatedState
+            }.collect {
+                _uiState.value = it
             }
+        }
+    }
+
+    fun updateEmail(email: String) {
+        viewModelScope.launch {
+            val current = profile.value ?: UserProfileEntity(id = 1, userName = "User", email = "", phone = "")
+            userProfileRepository.upsertProfile(current.copy(email = email.trim()))
+        }
+    }
+
+    fun updatePhone(phone: String) {
+        viewModelScope.launch {
+            val current = profile.value ?: UserProfileEntity(id = 1, userName = "User", email = "", phone = "")
+            userProfileRepository.upsertProfile(current.copy(phone = phone.trim()))
         }
     }
 
     fun toggleCow(index: Int) {
         val updated = _uiState.value.cows.toMutableList()
         if (index !in updated.indices) return
-
         val item = updated[index]
         updated[index] = item.copy(isExpanded = !item.isExpanded)
-
         _uiState.value = _uiState.value.copy(cows = updated)
     }
 
@@ -104,33 +124,29 @@ class ProfileViewModel(
             cowRepository.deleteCowByName(name)
         }
     }
+
     fun clearActivityRecords() {
         viewModelScope.launch {
             milkRepository.deleteAllMilkEntries()
             expenseRepository.deleteAllExpenseEntries()
-            cowRepository.deleteAllCows()
         }
     }
+
     fun updateUserName(name: String) {
         viewModelScope.launch {
-            val current = profile.value ?: return@launch
-            userProfileRepository.upsertProfile(
-                current.copy(userName = name.trim())
-            )
+            val current = profile.value ?: UserProfileEntity(id = 1, userName = "User", email = "", phone = "")
+            userProfileRepository.upsertProfile(current.copy(userName = name.trim()))
         }
     }
 
     fun updateProfileImage(uri: String?) {
         viewModelScope.launch {
-            val current = profile.value ?: return@launch
-            userProfileRepository.upsertProfile(
-                current.copy(profileImageUri = uri)
-            )
+            val current = profile.value ?: UserProfileEntity(id = 1, userName = "User", email = "", phone = "")
+            userProfileRepository.upsertProfile(current.copy(profileImageUri = uri))
         }
     }
-}
 
-private fun Long.toDisplayDate(): String {
-    val sdf = SimpleDateFormat("dd MMM", Locale.getDefault())
-    return sdf.format(Date(this))
+    private fun formatDate(millis: Long): String {
+        return SimpleDateFormat("dd MMM", Locale.getDefault()).format(Date(millis))
+    }
 }

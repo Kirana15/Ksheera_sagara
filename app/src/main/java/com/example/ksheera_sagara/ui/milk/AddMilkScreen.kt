@@ -1,5 +1,6 @@
 package com.example.ksheera_sagara.ui.milk
 
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -51,12 +52,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
+import com.example.ksheera_sagara.R
 import com.example.ksheera_sagara.components.BottomNavBar
 import com.example.ksheera_sagara.components.CowChip
 import com.example.ksheera_sagara.components.ToggleSwitch
@@ -66,6 +69,7 @@ import com.example.ksheera_sagara.data.repository.CowRepository
 import com.example.ksheera_sagara.data.repository.ExpenseRepository
 import com.example.ksheera_sagara.data.repository.MilkRepository
 import com.example.ksheera_sagara.data.repository.UserProfileRepository
+import com.example.ksheera_sagara.navigation.Routes
 import com.example.ksheera_sagara.theme.AppTheme
 import com.example.ksheera_sagara.viewmodel.MilkViewModel
 import com.example.ksheera_sagara.viewmodel.AppViewModelFactory
@@ -122,12 +126,12 @@ fun AddMilkScreen(
                     }
                     showDatePicker = false
                 }) {
-                    Text("OK")
+                    Text(stringResource(R.string.ok))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showDatePicker = false }) {
-                    Text("Cancel")
+                    Text(stringResource(R.string.cancel))
                 }
             }
         ) {
@@ -142,13 +146,13 @@ fun AddMilkScreen(
                 newCowName = ""
             },
             title = {
-                Text("Add Cow")
+                Text(stringResource(R.string.add_cow))
             },
             text = {
                 OutlinedTextField(
                     value = newCowName,
                     onValueChange = { newCowName = it },
-                    placeholder = { Text("Enter cow name") },
+                    placeholder = { Text(stringResource(R.string.enter_cow_name)) },
                     singleLine = true,
                     shape = RoundedCornerShape(18.dp)
                 )
@@ -161,7 +165,7 @@ fun AddMilkScreen(
                         showAddCowDialog = false
                     }
                 ) {
-                    Text("Save")
+                    Text(stringResource(R.string.save_entry))
                 }
             },
             dismissButton = {
@@ -171,7 +175,7 @@ fun AddMilkScreen(
                         showAddCowDialog = false
                     }
                 ) {
-                    Text("Cancel")
+                    Text(stringResource(R.string.cancel))
                 }
             }
         )
@@ -182,9 +186,9 @@ fun AddMilkScreen(
             BottomNavBar(
                 onHome = { navController.popBackStack() },
                 onAdd = { },
-                onReports = { },
+                onReports = { navController.navigate(Routes.REPORT)},
                 onTips = { },
-                onSettings = { }
+                onSettings = {navController.navigate(Routes.SETTINGS) }
             )
         }
     ) { padding ->
@@ -212,7 +216,7 @@ fun AddMilkScreen(
                 Spacer(modifier = Modifier.width(4.dp))
 
                 Text(
-                    text = "Add Milk Entry",
+                    text = stringResource(R.string.add_milk_entry),
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold,
                     color = Color(0xFF1F2937)
@@ -233,7 +237,9 @@ fun AddMilkScreen(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
-                    text = "SELECT COW *",
+
+                            text = stringResource(R.string.select_cow),
+
                     fontWeight = FontWeight.SemiBold,
                     color = Color(0xFF8AA0C1),
                     style = MaterialTheme.typography.labelLarge
@@ -250,7 +256,7 @@ fun AddMilkScreen(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Add,
-                        contentDescription = "Add cow",
+                        contentDescription = stringResource(R.string.add_cow),
                         tint = Color(0xFF2E7D5A),
                         modifier = Modifier.size(18.dp)
                     )
@@ -272,8 +278,9 @@ fun AddMilkScreen(
             Spacer(modifier = Modifier.height(18.dp))
 
             Text(
-                text = "COLLECTION DATE",
-                color = Color(0xFF8AA0C1),
+                text = stringResource(R.string.collection_date),
+
+                    color = Color(0xFF8AA0C1),
                 fontWeight = FontWeight.Bold
             )
 
@@ -300,7 +307,7 @@ fun AddMilkScreen(
                         IconButton(onClick = { showDatePicker = true }) {
                             Icon(
                                 imageVector = Icons.Default.CalendarMonth,
-                                contentDescription = "Open calendar"
+                                contentDescription = null
                             )
                         }
                     },
@@ -322,7 +329,7 @@ fun AddMilkScreen(
 
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Column(modifier = Modifier.weight(1f)) {
-                    SectionLabel(text = "LITERS SUPPLIED")
+                    SectionLabel(  text = stringResource(R.string.liters_supplied))
                     Spacer(modifier = Modifier.height(8.dp))
 
                     OutlinedTextField(
@@ -339,18 +346,18 @@ fun AddMilkScreen(
                         singleLine = true,
                         shape = RoundedCornerShape(18.dp),
                         colors = OutlinedTextFieldDefaults.colors(
+                            focusedTextColor = Color.Black,
+                            unfocusedTextColor = Color.Black,
                             focusedContainerColor = Color.White,
                             unfocusedContainerColor = Color.White,
                             focusedBorderColor = Color(0xFFE3EAF3),
-                            unfocusedBorderColor = Color(0xFFE3EAF3),
-                            focusedLeadingIconColor = Color(0xFF8AA0C1),
-                            unfocusedLeadingIconColor = Color(0xFF8AA0C1)
+                            unfocusedBorderColor = Color(0xFFE3EAF3)
                         )
                     )
                 }
 
                 Column(modifier = Modifier.weight(1f)) {
-                    SectionLabel(text = "FAT %")
+                    SectionLabel( text = stringResource(R.string.fat_percentage))
                     Spacer(modifier = Modifier.height(8.dp))
 
                     OutlinedTextField(
@@ -369,12 +376,12 @@ fun AddMilkScreen(
                         singleLine = true,
                         shape = RoundedCornerShape(18.dp),
                         colors = OutlinedTextFieldDefaults.colors(
+                            focusedTextColor = Color.Black,
+                            unfocusedTextColor = Color.Black,
                             focusedContainerColor = Color.White,
                             unfocusedContainerColor = Color.White,
                             focusedBorderColor = Color(0xFFE3EAF3),
-                            unfocusedBorderColor = Color(0xFFE3EAF3),
-                            focusedLeadingIconColor = Color(0xFF8AA0C1),
-                            unfocusedLeadingIconColor = Color(0xFF8AA0C1)
+                            unfocusedBorderColor = Color(0xFFE3EAF3)
                         )
                     )
                 }
@@ -383,7 +390,7 @@ fun AddMilkScreen(
             Spacer(modifier = Modifier.height(18.dp))
 
             Text(
-                text = "TOTAL AMOUNT (₹)",
+                text = stringResource(R.string.total_amount_rupee),
                 color = Color(0xFF8AA0C1),
                 fontWeight = FontWeight.Bold
             )
@@ -404,19 +411,43 @@ fun AddMilkScreen(
                 singleLine = true,
                 shape = RoundedCornerShape(18.dp),
                 colors = OutlinedTextFieldDefaults.colors(
+                    focusedTextColor = Color.Black,
+                    unfocusedTextColor = Color.Black,
                     focusedContainerColor = Color.White,
                     unfocusedContainerColor = Color.White,
-                    focusedBorderColor = Color(0xFFE3EAF3),
-                    unfocusedBorderColor = Color(0xFFE3EAF3),
-                    focusedLeadingIconColor = Color(0xFF8AA0C1),
-                    unfocusedLeadingIconColor = Color(0xFF8AA0C1)
+                     focusedBorderColor = Color(0xFFE3EAF3),
+                    unfocusedBorderColor = Color(0xFFE3EAF3)
                 )
             )
 
             Spacer(modifier = Modifier.height(26.dp))
-
+            val canSaveMilk =
+                state.selectedCow.isNotBlank() &&
+                        state.selectedSession.isNotBlank() &&
+                        state.date.isNotBlank() &&
+                        state.liters.isNotBlank() &&
+                        state.fat.isNotBlank() &&
+                        state.totalAmount.isNotBlank()
+            val fillAllFieldsMsg = stringResource(R.string.please_fill_all_fields)
             Button(
                 onClick = {
+
+                    if (
+                        state.selectedCow.isBlank() ||
+                        state.date.isBlank() ||
+                        state.selectedSession.isBlank() ||
+                        state.liters.isBlank() ||
+                        state.fat.isBlank() ||
+                        state.totalAmount.isBlank()
+                    ) {
+                        Toast.makeText(
+                            context,
+                            fillAllFieldsMsg,
+                            Toast.LENGTH_SHORT
+                        ).show()
+
+                        return@Button
+                    }
                     val milkEntry = MilkEntry(
                         session = state.selectedSession,
                         cowName = state.selectedCow,
@@ -428,15 +459,19 @@ fun AddMilkScreen(
 
                     milkDbViewModel.insertMilkEntry(milkEntry)
                     navController.popBackStack()
-                },
+                },enabled = canSaveMilk,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(60.dp),
+                    .height(58.dp),
                 shape = RoundedCornerShape(18.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = Color(0xFF9DBFB0)
+                    containerColor = if (canSaveMilk) Color(0xFF2E7D5A) else Color(0xFFDDE5DD),
+                    disabledContainerColor = Color(0xFFDDE5DD),
+                    contentColor = if (canSaveMilk) Color.White else Color(0xFF8AA0C1),
+                    disabledContentColor = Color(0xFF8AA0C1)
                 )
             ) {
+
                 Icon(
                     imageVector = Icons.Default.Add,
                     contentDescription = null,
@@ -444,7 +479,7 @@ fun AddMilkScreen(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Save Entry",
+                    text = stringResource(R.string.save_entry),
                     fontWeight = FontWeight.Bold,
                     color = Color.White
                 )
@@ -466,7 +501,7 @@ fun AddMilkScreen(
                 )
             ) {
                 Text(
-                    text = "Cancel",
+                    text = stringResource(R.string.cancel),
                     fontWeight = FontWeight.SemiBold,
                     color = Color(0xFF8AA0C1)
                 )

@@ -2,17 +2,22 @@ package com.example.ksheera_sagara.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.navigation.compose.*
-import com.example.ksheera_sagara.ui.Splash.SplashScreen
+import com.example.ksheera_sagara.ui.splashscreen.SplashScreen
+import com.example.ksheera_sagara.ui.activity.ActivityHistoryScreen
 import com.example.ksheera_sagara.ui.expense.AddExpenseScreen
 import com.example.ksheera_sagara.ui.home.HomeScreen
-import com.example.ksheera_sagara.ui.login.LoginScreen
+
 import com.example.ksheera_sagara.ui.milk.AddMilkScreen
 import com.example.ksheera_sagara.ui.profile.ProfileScreen
-import com.example.ksheera_sagara.ui.register.RegisterScreen
+
+import com.example.ksheera_sagara.ui.report.ReportScreen
 import com.example.ksheera_sagara.ui.settings.SettingsScreen
 
 @Composable
-fun AppNavigation() {
+fun AppNavigation(
+    darkTheme: Boolean,
+    onDarkModeToggle: () -> Unit
+) {
     val navController = rememberNavController()
 
     NavHost(
@@ -24,15 +29,10 @@ fun AppNavigation() {
             SplashScreen(navController)
         }
 
-        composable(Routes.LOGIN) {
-            LoginScreen(navController)
-        }
 
 
 
-        composable(Routes.REGISTER) {
-            RegisterScreen(navController)
-        }
+
 
         composable(Routes.HOME) {
             HomeScreen(navController)
@@ -47,7 +47,18 @@ fun AppNavigation() {
             ProfileScreen(navController)
         }
         composable(Routes.SETTINGS) {
-            SettingsScreen(navController)
+            SettingsScreen(
+                navController = navController,
+                darkTheme = darkTheme,
+                onDarkModeToggle = onDarkModeToggle
+            )
+        }
+        composable(Routes.ACTIVITY_HISTORY) {
+            ActivityHistoryScreen(navController)
+        }
+
+        composable(Routes.REPORT) {
+            ReportScreen(navController)
         }
     }
 }

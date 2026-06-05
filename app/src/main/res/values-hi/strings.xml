@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="english">अंग्रेज़ी</string>
+    <string name="kannada">कन्नड़</string>
+    <string name="hindi">हिंदी</string>
+    <string name="app_name">क्षीर-सागर</string>
+
+    <string name="overview">सारांश</string>
+
+    <string name="hello_user">नमस्ते %1$s</string>
+
+    <string name="balance">बैलेंस</string>
+    <string name="month_balance">%1$s बैलेंस</string>
+    <string name="income">आय</string>
+    <string name="today_collection">आज का संग्रह: %1$s</string>
+    <string name="profit">लाभ</string>
+    <string name="expense">खर्च</string>
+
+
+    <string name="no_transactions_yet">अभी कोई लेन-देन नहीं</string>
+
+    <string name="milk_income">दूध आय</string>
+    <string name="add_ltr_fat">लीटर / फैट जोड़ें</string>
+    <string name="add_expense_label">खर्च जोड़ें</string>
+    <string name="fodder_meds">चारा, दवा...</string>
+
+
+    <string name="recent_activity">हाल की गतिविधि</string>
+
+    <string name="see_all">सभी देखें</string>
+
+
+
+    <string name="dark_mode">डार्क मोड</string>
+
+
+    <string name="record_daily_supply">दैनिक आपूर्ति दर्ज करें</string>
+
+    <string name="fodder_meds_labor">चारा, दवा, मजदूरी</string>
+    <string name="cancel">रद्द करें</string>
+    <string name="add_expense_title">खर्च जोड़ें</string>
+    <string name="add_milk_income">दूध आय जोड़ें</string>
+
+    <string name="add_milk_entry">दूध प्रविष्टि जोड़ें</string>
+    <string name="select_cow">गाय चुनें *</string>
+    <string name="collection_date">संग्रह तिथि</string>
+    <string name="liters_supplied">दिए गए लीटर</string>
+    <string name="fat_percentage">फैट %</string>
+    <string name="total_amount_rupee">कुल राशि (₹)</string>
+    <string name="save_entry">प्रविष्टि सहेजें</string>
+    <string name="ok">ठीक है</string>
+    <string name="add_cow">गाय जोड़ें</string>
+    <string name="enter_cow_name">गाय का नाम दर्ज करें</string>
+    <string name="save">सहेजें</string>
+    <string name="please_fill_all_fields">कृपया सभी फ़ील्ड भरें</string>
+
+    <string name="add_category">श्रेणी जोड़ें</string>
+    <string name="enter_category_name">श्रेणी का नाम दर्ज करें</string>
+    <string name="expense_date">खर्च तिथि</string>
+    <string name="amount_rupee">राशि (₹)</string>
+    <string name="notes">नोट्स</string>
+    <string name="add_details_expense">खर्च के बारे में विवरण जोड़ें...</string>
+    <string name="save_expense">खर्च सहेजें</string>
+    <string name="category">श्रेणी</string>
+    <string name="reset_confirmation_msg">
+यह सभी दूध प्रविष्टियों और खर्च रिकॉर्डों को हटा देगा।
+
+आपकी गायों की सूची और प्रोफ़ाइल हटाई नहीं जाएगी।
+
+इस कार्रवाई को वापस नहीं लिया जा सकता।
+</string>
+
+    <string name="home">होम</string>
+    <string name="add">जोड़ें</string>
+    <string name="reports">रिपोर्ट्स</string>
+    <string name="ai_tips">एआई सुझाव</string>
+    <string name="settings">सेटिंग्स</string>
+
+    <string name="performance_reports">प्रदर्शन रिपोर्ट</string>
+    <string name="total_income">कुल आय</string>
+    <string name="total_exp">कुल खर्च</string>
+    <string name="income_by_cow">गाय अनुसार आय</string>
+    <string name="monthly_trends">मासिक रुझान</string>
+    <string name="expense_share">खर्च का हिस्सा</string>
+    <string name="export_pdf">पीडीएफ निर्यात करें</string>
+    <string name="share">साझा करें</string>
+    <string name="no_data">कोई डेटा नहीं</string>
+
+    <string name="my_farm_profile">मेरा डेयरी प्रोफ़ाइल</string>
+    <string name="my_cows">मेरी गायें</string>
+    <string name="total_milk">कुल दूध</string>
+    <string name="earnings">कमाई</string>
+    <string name="contact_info">संपर्क जानकारी</string>
+    <string name="email_id">ईमेल आईडी</string>
+    <string name="phone_number">फ़ोन नंबर</string>
+    <string name="my_cows_records">मेरी गायें और रिकॉर्ड</string>
+    <string name="records">रिकॉर्ड</string>
+    <string name="clear_activity_records">गतिविधि रिकॉर्ड साफ़ करें</string>
+    <string name="confirm_data_reset">डेटा रीसेट की पुष्टि करें</string>
+    <string name="yes_clear_all">हाँ, सब साफ़ करें</string>
+    <string name="no_records_available">कोई रिकॉर्ड उपलब्ध नहीं</string>
+    <string name="edit">संपादित करें</string>
+    <string name="enter_name">अपना नाम दर्ज करें</string>
+
+
+    <string name="preferences">प्राथमिकताएँ</string>
+
+    <string name="language">भाषा</string>
+
+    <string name="activity_history">गतिविधि इतिहास</string>
+
+
+</resources>

@@ -2,6 +2,7 @@ package com.example.ksheera_sagara.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -17,16 +18,19 @@ fun ExpenseCategoryChip(
     selected: Boolean,
     onClick: () -> Unit
 ) {
-    Text(
-        text = text,
+    Box(
         modifier = Modifier
             .background(
-                color = if (selected) Color(0xFFFFA000) else Color.White,
-                shape = RoundedCornerShape(18.dp)
+                if (selected) Color(0xFF2E7D5A) else Color(0xFFF3F6FA),
+                RoundedCornerShape(18.dp)
             )
             .clickable { onClick() }
-            .padding(horizontal = 20.dp, vertical = 14.dp),
-        color = if (selected) Color.White else Color(0xFF8AA0C1),
-        fontWeight = FontWeight.Bold
-    )
+            .padding(horizontal = 16.dp, vertical = 10.dp)
+    ) {
+        Text(
+            text = text,
+            color = if (selected) Color.White else Color(0xFF8AA0C1),
+            fontWeight = FontWeight.Bold
+        )
+    }
 }

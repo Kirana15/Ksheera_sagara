@@ -2,6 +2,7 @@ package com.example.ksheera_sagara.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -17,16 +18,19 @@ fun CowChip(
     isSelected: Boolean,
     onClick: () -> Unit
 ) {
-    Text(
-        text = name,
+    Box(
         modifier = Modifier
             .background(
-                color = if (isSelected) Color(0xFFEAF2EC) else Color.White,
-                shape = RoundedCornerShape(16.dp)
+                if (isSelected) Color(0xFF2E7D5A) else Color(0xFFF3F6FA),
+                RoundedCornerShape(18.dp)
             )
             .clickable { onClick() }
-            .padding(horizontal = 16.dp, vertical = 12.dp),
-        color = if (isSelected) Color(0xFF2E7D5A) else Color(0xFF5E6B7A),
-        fontWeight = FontWeight.SemiBold
-    )
+            .padding(horizontal = 16.dp, vertical = 10.dp)
+    ) {
+        Text(
+            text = name,
+            color = if (isSelected) Color.White else Color(0xFF8AA0C1),
+            fontWeight = FontWeight.Bold
+        )
+    }
 }

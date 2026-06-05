@@ -1,18 +1,17 @@
-package com.example.ksheera_sagara.ui.Splash
+package com.example.ksheera_sagara.ui.splashscreen
 
-
-
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.LocalDrink
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.*
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -20,17 +19,18 @@ import androidx.navigation.NavController
 import kotlinx.coroutines.delay
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.compose.rememberNavController
+import com.example.ksheera_sagara.R
 
 @Composable
-fun SplashScreen(navController: NavController,
-                 isPreview: Boolean = false) {
+fun SplashScreen(navController: NavController) {
+    val isPreview = LocalInspectionMode.current
 
     LaunchedEffect(Unit) {
         if (!isPreview) {
             delay(2000)
-
             navController.navigate("home") {
                 popUpTo("splash") { inclusive = true }
+                launchSingleTop = true
             }
         }
     }
@@ -45,40 +45,35 @@ fun SplashScreen(navController: NavController,
 
         Box(
             modifier = Modifier
-                .size(80.dp)
-                .background(Color.White, shape = RoundedCornerShape(20.dp)),
-            contentAlignment = Alignment.Center
+                .size(180.dp)
+                .background(Color(0xFF2E7D5A))
         ) {
-            Icon(
-                imageVector = Icons.Default.LocalDrink,
+            Image(
+                painter = painterResource(R.mipmap.ic_launcher_logo),
                 contentDescription = null,
-                tint = Color(0xFF2E7D5A),
-                modifier = Modifier.size(40.dp)
+                modifier = Modifier.fillMaxSize()
             )
         }
 
         Spacer(modifier = Modifier.height(20.dp))
 
         Text(
-            text = "Ksheera-Sagara",
+            text = stringResource(R.string.app_name),
             fontSize = 28.sp,
             fontWeight = FontWeight.Bold,
             color = Color.White
         )
 
         Text(
-            text = "Dairy Profit Tracker",
+            text = stringResource(R.string.dairy_profit_tracker),
             color = Color.White.copy(alpha = 0.8f)
         )
     }
 }
+
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
 fun SplashScreenPreview() {
     val navController = rememberNavController()
-
-    SplashScreen(
-        navController = navController,
-        isPreview = true
-    )
+    SplashScreen(navController = navController)
 }
